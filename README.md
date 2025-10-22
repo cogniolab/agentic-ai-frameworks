@@ -35,6 +35,15 @@ agentic-ai-frameworks/
 │   ├── tf_agent_training.py           # TensorFlow agent training
 │   ├── requirements.txt
 │   └── README.md
+├── examples/
+│   └── production-patterns/            # Production-ready patterns
+│       ├── retry_logic.py              # Retry with exponential backoff
+│       ├── streaming_responses.py      # Real-time streaming
+│       ├── cost_optimization.py        # Model routing for cost savings
+│       ├── error_handling.py           # Structured logging & errors
+│       ├── rate_limiting.py            # Client-side rate limiting
+│       ├── requirements.txt
+│       └── README.md
 └── README.md                           # This file
 ```
 
@@ -164,7 +173,40 @@ python tf_agent_training.py
 
 ---
 
-## Production Considerations
+## Production Patterns
+
+Moving from prototype to production? Check out our **[Production Patterns](./examples/production-patterns/)** examples:
+
+### 🔄 Retry Logic
+Exponential backoff with jitter, circuit breaker pattern for handling API failures gracefully.
+
+**Code**: [`retry_logic.py`](./examples/production-patterns/retry_logic.py)
+
+### 📡 Streaming Responses
+Real-time token streaming for better user experience, with progress indicators and graceful degradation.
+
+**Code**: [`streaming_responses.py`](./examples/production-patterns/streaming_responses.py)
+
+### 💰 Cost Optimization
+Intelligent model routing based on query complexity - **40-60% cost savings** vs using expensive models for everything.
+
+**Code**: [`cost_optimization.py`](./examples/production-patterns/cost_optimization.py)
+
+### 🐛 Error Handling
+Production-grade exception handling, structured logging (JSON format), correlation IDs for distributed tracing.
+
+**Code**: [`error_handling.py`](./examples/production-patterns/error_handling.py)
+
+### ⏱️ Rate Limiting
+Client-side rate limiting with token bucket algorithm, per-user quotas, queue management for traffic spikes.
+
+**Code**: [`rate_limiting.py`](./examples/production-patterns/rate_limiting.py)
+
+**See full documentation**: [Production Patterns README](./examples/production-patterns/README.md)
+
+---
+
+## Additional Production Considerations
 
 ### Security
 - Never hardcode API keys (use environment variables)
@@ -177,12 +219,6 @@ python tf_agent_training.py
 - Track token usage and costs
 - Monitor latency and error rates
 - Use [agent-monitor](https://github.com/cogniolab/agent-monitor) for production monitoring
-
-### Cost Optimization
-- Cache LLM responses when possible
-- Use smaller models for simple tasks
-- Batch API calls when feasible
-- Implement intelligent prompt compression
 
 ---
 
