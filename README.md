@@ -276,3 +276,103 @@ MIT License - feel free to use these patterns in your own projects.
 Open an issue on GitHub or reach out to the maintainer.
 
 **Built with ❤️ for the AI engineering community**
+
+
+# Agentic AI Frameworks
+
+A comprehensive collection of production-ready examples demonstrating how to build autonomous AI agents using Claude with popular ML frameworks.
+
+## Features
+
+- **LangChain Integration**: Build sophisticated agent chains with memory, tool use, and streaming
+- **Hugging Face Models**: Leverage transformer-based models for specialized tasks
+- **PyTorch & TensorFlow**: Custom model training and inference examples
+- **Claude API**: Multi-turn conversations with function calling and structured outputs
+- **Production Patterns**: Error handling, rate limiting, and monitoring
+
+## Quick Start
+
+### Prerequisites
+
+```bash
+pip install langchain anthropic huggingface-hub torch torchvision tensorflow
+```
+
+### Basic Agent Example
+
+```python
+from langchain.agents import initialize_agent, Tool
+from langchain.chat_models import ChatAnthropic
+
+tools = [
+    Tool(
+        name="Calculator",
+        func=lambda x: str(eval(x)),
+        description="Useful for math operations"
+    )
+]
+
+agent = initialize_agent(tools, ChatAnthropic(), agent="zero-shot-react-description")
+result = agent.run("What is 42 * 7?")
+print(result)
+```
+
+## Repository Structure
+
+```
+examples/
+├── langchain/           # Agent chains and workflows
+├── huggingface/         # Model integration patterns
+├── pytorch/             # Custom model training
+├── tensorflow/          # TensorFlow implementations
+└── utils/               # Shared utilities and helpers
+```
+
+## Key Examples
+
+### 1. Conversational Agent with Tools
+Multi-turn agent using Claude with real-time tool execution and memory persistence.
+
+### 2. Document Analysis Pipeline
+Process and analyze documents using LangChain + Claude with RAG patterns.
+
+### 3. Model Fine-tuning Workflow
+Train custom models with PyTorch/TensorFlow and integrate with agentic systems.
+
+### 4. Streaming Responses
+Real-time token streaming for low-latency agent responses.
+
+## Best Practices
+
+- **API Keys**: Use environment variables (`ANTHROPIC_API_KEY`)
+- **Error Handling**: Implement exponential backoff for rate limits
+- **Logging**: Enable structured logging for production debugging
+- **Testing**: Use unit tests and mock Claude responses
+- **Monitoring**: Track token usage and response latencies
+
+## Configuration
+
+Set environment variables:
+
+```bash
+export ANTHROPIC_API_KEY="your-key-here"
+export HUGGINGFACE_HUB_TOKEN="your-token"
+```
+
+## Documentation
+
+- [Claude API Docs](https://docs.anthropic.com)
+- [LangChain Guide](https://python.langchain.com)
+- [Hugging Face Hub](https://huggingface.co/docs)
+
+## Contributing
+
+Contributions welcome! Follow PEP 8 style guide and include tests with all examples.
+
+## License
+
+MIT License - See LICENSE file for details
+
+## Support
+
+For issues and questions, open a GitHub issue or check existing documentation.
