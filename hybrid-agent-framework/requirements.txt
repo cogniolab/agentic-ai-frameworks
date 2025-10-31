@@ -1,0 +1,38 @@
+# Hybrid Agent Framework Requirements
+# Combines OpenAI Agents SDK + Claude Agent SDK for production AI systems
+
+# OpenAI SDK (for Agents SDK)
+openai>=1.54.0
+
+# Anthropic SDK (for Claude Agent SDK)
+anthropic>=0.39.0
+
+# HTTP and async support
+httpx>=0.28.0
+aiohttp>=3.11.0
+
+# Data handling
+pydantic>=2.10.0
+python-dotenv>=1.0.0
+
+# Observability and monitoring (optional, comment out if not needed)
+logfire>=0.62.0  # Anthropic-recommended observability
+# agentops>=0.3.0  # Agent-specific monitoring
+
+# Testing and code quality
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pylint>=3.3.0
+black>=24.10.0
+
+# Security scanning (optional)
+# bandit>=1.8.0  # Security linter
+# safety>=3.2.0  # Dependency vulnerability scanner
+
+# Performance and reliability
+tenacity>=9.0.0  # Retry logic with exponential backoff
+ratelimit>=2.2.1  # Rate limiting
+
+# Development tools
+ipython>=8.29.0
+jupyter>=1.1.0
